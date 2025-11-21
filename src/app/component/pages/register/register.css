@@ -1,0 +1,98 @@
+/* Defines the overall layout for the registration section */
+.register-section {
+  background: #f9f9f9; 
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+/* The white card where the form and text appear */
+.register-container {
+  background: #fff;
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  animation: fadeIn 1s ease forwards;  /* Fade-in effect when the card loads */
+}
+
+/*title*/
+.register-container h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  font-weight: 800;
+}
+
+/* Highlighted Word in Title */
+.register-container h2 span {
+  color: #e91e63;
+}
+
+/* Subtitle Text  */
+.subtitle {
+  color: #555;
+  margin-bottom: 2rem;
+}
+
+/* Form Group Wrapper */
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+input {
+  width: 95%;
+  padding: 0.8rem;
+  border: 1.5px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+/* Adds glow and color when user clicks inside input */
+input:focus {
+  border-color: #e91e63;
+  box-shadow: 0 0 8px rgba(233, 30, 99, 0.2);
+  outline: none;
+}
+
+/* Submit Button */
+.btn-register {
+  background: #e91e63;
+  color: #fff;
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Button Hover Effect */
+.btn-register:hover {
+  background: #ff4081;
+  transform: scale(1.05);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

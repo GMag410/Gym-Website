@@ -1,0 +1,46 @@
+<section class="pricing-section py-5">
+  <div class="container text-center">
+    
+    <!-- Section Title -->
+    <h2 class="section-title mb-5">
+      Our <span>Pricing</span> Plans
+    </h2>
+
+    <!-- Plans Grid -->
+    <div class="row justify-content-center">
+      @for (plan of plans(); track plan.id) {
+        <div class="col-md-4 mb-4">
+          
+          <!-- Bootstrap Card -->
+          <div class="card shadow-lg border-0 h-100 plan-card">
+            <div class="card-body p-4">
+              
+              <!-- Header -->
+              <h3 class="plan-name card-title fw-bold mb-3">
+                {{ plan.name }}
+              </h3>
+              
+              <!-- Price using currency pipe -->
+              <h4 class="card-price text-dark mb-4">
+                {{ plan.price | currency:'MUR ':'symbol':'1.0-0' }}
+              </h4>
+
+              <!-- Features List -->
+              <ul class="list-unstyled text-muted mb-4">
+                @for (feature of plan.features; track feature) {
+                  <li class="mb-2"> {{ feature }}</li>
+                }
+              </ul>
+
+              <!-- Button -->
+              <button class="btn btn-pink w-100 fw-semibold" (click)="selectPlan(plan.name)">
+                Choose Plan
+              </button>
+            </div>
+          </div>
+
+        </div>
+      }
+    </div>
+  </div>
+</section>

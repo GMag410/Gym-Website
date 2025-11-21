@@ -1,0 +1,132 @@
+/* GENERAL LAYOUT */
+.admin-container {
+  max-width: 100%;
+  margin-top: 3.5rem;
+}
+
+h2 {
+  font-weight: 700;
+  color: #e91e63;
+}
+
+/*NAV TABS */
+.nav-tabs .nav-link {
+  font-weight: 600;
+  padding: 1rem 1rem;
+  color: #555;
+  cursor: pointer;
+}
+
+.nav-tabs .nav-link.active {
+  background-color: #e91e63;
+  color: #fff !important;
+}
+
+/* Hover effect */
+.nav-tabs .nav-link:hover {
+  background-color: #e91e63;
+}
+
+/* SEARCH BAR */
+.form-control {
+  border-radius: 6px;
+}
+
+/*PRODUCT LIST */
+.thumbnail {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* Table styling */
+.table {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.table th {
+  white-space: nowrap;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+/* BUTTONS*/
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  border-radius: 5px;
+}
+
+/* EDIT BUTTON (Delivery & Products) */
+.btn-edit {
+  background-color: #e91e63;
+  border-color: #e91e63;
+  color: #fff;
+}
+
+.btn-edit:hover {
+  background-color: #c2185b;
+  border-color: #c2185b;
+  color: #fff;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  border-color: #dc3545;
+}
+
+/* CARDS (Add Product Panel) */
+.card {
+  border-radius: 10px;
+}
+
+.card-body h4 {
+  font-weight: 600;
+}
+
+/* EDIT MODE INPUTS*/
+table input.form-control {
+  height: 34px;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 768px) {
+
+  .thumbnail {
+    width: 45px;
+    height: 45px;
+  }
+
+  .btn-sm {
+    padding: 3px 8px;
+    font-size: 0.75rem;
+  }
+
+  table th,
+  table td {
+    font-size: 0.8rem;
+  }
+
+  .nav-tabs .nav-link {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .table-responsive {
+    border: 0;
+  }
+
+  .card-body input,
+  .card-body textarea {
+    font-size: 0.85rem;
+  }
+}

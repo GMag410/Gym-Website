@@ -1,0 +1,88 @@
+<section class="delivery-section py-5">
+  <div class="container">
+
+    <h2 class="section-title text-center mb-4">
+      Delivery <span>Details</span>
+    </h2>
+
+    <p class="subtitle text-center mb-4">
+      Please review your order and provide your delivery information.
+    </p>
+
+    <!-- ORDER SUMMARY -->
+    <div class="order-summary shadow-sm p-4 mb-4">
+        <h4 class="text-center mb-3">Order Summary</h4>
+    
+        <div class="summary-item" *ngFor="let item of cart()">
+            <span>{{ item.name }} (x{{ item.quantity }})</span>
+            <span class="summary-price">Rs {{ item.price * item.quantity }}</span>
+        </div>
+        
+        <h5 class="summary-total text-center">
+            Total: Rs {{ total }}
+        </h5>
+    </div>
+
+    <!-- DELIVERY FORM -->
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="delivery-card shadow-sm p-4">
+
+          <form [formGroup]="form" (ngSubmit)="submit()">
+
+            <!-- FULL NAME -->
+            <div class="mb-3">
+              <input type="text"
+                     class="form-control delivery-input"
+                     placeholder="Full Name"
+                     formControlName="fullName">
+              <div class="error-text" *ngIf="form.get('fullName')?.invalid && form.get('fullName')?.touched">
+                Full name is required.
+              </div>
+            </div>
+
+            <!-- PHONE -->
+            <div class="mb-3">
+              <input type="text"
+                     class="form-control delivery-input"
+                     placeholder="Phone Number"
+                     formControlName="phone">
+              <div class="error-text" *ngIf="form.get('phone')?.invalid && form.get('phone')?.touched">
+                Valid phone number is required.
+              </div>
+            </div>
+
+            <!-- ADDRESS -->
+            <div class="mb-3">
+              <textarea rows="3"
+                        class="form-control delivery-input"
+                        placeholder="Full Address"
+                        formControlName="address"></textarea>
+              <div class="error-text" *ngIf="form.get('address')?.invalid && form.get('address')?.touched">
+                Address is required.
+              </div>
+            </div>
+
+            <!-- CITY -->
+            <div class="mb-3">
+              <input type="text"
+                     class="form-control delivery-input"
+                     placeholder="City"
+                     formControlName="city">
+              <div class="error-text" *ngIf="form.get('city')?.invalid && form.get('city')?.touched">
+                City is required.
+              </div>
+            </div>
+
+            <button class="btn-submit w-100 mt-3" [disabled]="form.invalid">
+              Confirm Order
+            </button>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

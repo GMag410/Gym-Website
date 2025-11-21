@@ -1,0 +1,37 @@
+<section class="info-section">
+  <div class="container">
+    <h2><span>Our</span> Trainers</h2>
+    <div class="trainers">
+      <!-- 'track trainer.name' helps efficiently update the DOM when items change -->
+      @for (trainer of trainers; track trainer.name) {
+        <div class="trainer-card">
+
+          <!-- Displays trainer image dynamically from the trainer object -->
+          <img [src]="trainer.image" [alt]="trainer.name" />
+          <h3>{{ trainer.name }}</h3>
+          <p>{{ trainer.description }}</p>
+        </div>
+      }
+    </div>
+
+    <!-- Facilities Section -->
+    <h2><span>Our</span> Facilities</h2>
+    <p>
+      We offer a world-class gym environment with top-quality equipment, personal training spaces
+      and nutrition zones.
+    </p>
+
+    <!-- Testimonials Section -->
+    <h2><span>Testimonials</span></h2>
+    <div class="testimonials">
+      <blockquote>
+        “FitZone has completely changed my life! The trainers are amazing and the community is so motivating.”
+        <footer>– Sarah M.</footer>
+      </blockquote>
+      <blockquote>
+        “Excellent facilities and personalized programs. Highly recommended!”
+        <footer>– James L.</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>

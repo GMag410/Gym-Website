@@ -1,0 +1,65 @@
+<section class="shop-section py-5">
+  <div class="container text-center">
+    <h2 class="section-title mb-4">
+      Shop <span>Supplements</span>
+    </h2>
+
+
+    <select class="form-select w-auto mx-auto mb-4" (change)="onCategoryChange($event)">
+      <option value="">All Categories</option>
+      @for (cat of uniqueCategories(); track cat) {
+      <option [value]="cat">{{ cat }}</option>
+      }
+    </select>
+
+    <div class="row justify-content-center">
+      @for (item of filteredProducts; track item.id) {
+      <div class="col-md-3 col-sm-6 mb-4">
+        <div class="product-card shadow-sm">
+          <img [src]="item.imageUrl" alt="{{ item.name }}" class="product-img" />
+          <div class="product-info">
+            <h4>{{ item.name }}</h4>
+            <p class="category">{{ item.category }}</p>
+            <p class="price">
+              {{ item.price | currency: 'MUR ':'symbol':'1.0-0' }}
+            </p>
+            <p class="desc">{{ item.description }}</p>
+
+            @if (item.stock > 0) {
+            <button class="btn-buy" (click)="addToCart(item)">
+              Add to Cart
+            </button>
+            } @else {
+            <button class="btn-disabled" disabled>Out of Stock</button>
+            }
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+
+    @if (cart().length > 0) {
+      <div class="cart-section mt-5">
+        <h3>Your Cart</h3>
+        @for (product of cart(); track product.id) {
+          <div class="cart-item">
+            <span>{{ product.name }}</span>
+            <div class="cart-controls">
+              <button (click)="decreaseQty(product.id)">➖</button>
+              <span>{{ product.quantity }}</span>
+              <button (click)="increaseQty(product.id)">➕</button>
+              <button class="remove-btn" (click)="removeFromCart(product.id)">❌</button>
+            </div>
+            <span>{{ product.price * product.quantity | currency:'MUR ':'symbol':'1.0-0' }}</span>
+          </div>
+        }
+        <h4>Total: Rs{{ total() }}</h4>
+        <button class="btn-checkout" (click)="proceedToCheckout()">Checkout</button>
+      </div>
+    }
+
+    @if (showPopup()) {
+      <div class="popup">{{ popupMessage() }}</div>
+    }
+  </div>
+</section>

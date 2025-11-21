@@ -1,0 +1,68 @@
+<!-- Contact Section Wrapper -->
+<section class="contact-section">
+  <div class="container">
+
+    <!-- Section Title -->
+    <h2>Contact <span>FitZone</span></h2>
+    <p class="subtitle">
+      We’d love to hear from you! Send us your questions or feedback below.
+    </p>
+
+    <!-- Contact Form -->
+    <!-- 'formGroup' binds this form to the 'contactForm' object in TypeScript -->
+    <!-- '(ngSubmit)' calls the 'onSubmit()' function when the user submits the form -->
+    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+
+      <!-- Full Name Field -->
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="Enter your name"
+        />
+
+        <!-- This displays the error only after submission and if the input is invalid -->
+        @if (submitted && contactForm.get('name')?.invalid) {
+          <div class="error">Name is required (min 3 characters) and must contain only letters and spaces</div>
+        }
+      </div>
+
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+        />
+
+        <!-- Error shown if the email is invalid -->
+        @if (submitted && contactForm.get('email')?.invalid) {
+          <div class="error">Please enter a valid email address</div>
+        }
+      </div>
+
+      <!-- Message Field -->
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea
+          id="message"
+          rows="4"
+          formControlName="message"
+          placeholder="Write your message..."
+        ></textarea>
+
+        <!-- Error shown if message is too short -->
+        @if (submitted && contactForm.get('message')?.invalid) {
+          <div class="error">Message must be at least 10 characters long</div>
+        }
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn-submit">Send Message</button>
+    </form>
+  </div>
+</section>

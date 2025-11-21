@@ -1,0 +1,49 @@
+<section class="register-section">
+  <div class="register-container animate__animated animate__fadeInUp">
+    
+    <!-- Section Header -->
+    <h2>Join <span>FitZone</span> Today</h2>
+    <p class="subtitle">
+      Create your account and start your fitness journey!
+    </p>
+
+    <!-- Selected Plan Info -->
+    @if (selectedPlan()) {
+      <div class="selected-plan">
+        <p>
+          You’re registering for the <strong>{{ selectedPlan() | planEmoji }}</strong> plan
+        </p>
+      </div>
+    }
+
+    <!-- Registration Form -->
+    <form [formGroup]="registerForm" (ngSubmit)="OnSubmit()">
+
+      <!-- Full Name Field -->
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" formControlName="name" placeholder="Enter your name" />
+        
+        <!-- Error Messages -->
+        @if (submitted && registerForm.get('name')?.invalid) {
+          <div class="error">Name is required (min 3 characters)</div>
+          <div class="error">Must contain only letters and spaces</div>
+        }
+      </div>
+
+      <!-- Email Field -->
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="Enter your email" />
+
+        @if (submitted && registerForm.get('email')?.invalid) {
+          <div class="error">Please enter a valid email</div>
+        }
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn-register">Register</button>
+    </form>
+
+  </div>
+</section>
